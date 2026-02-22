@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Date, Time & Location</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Real-Time Date, Time & Location</h1>
+        <p id="clock">{{ current_time }}</p>
+        <p id="location">Fetching location...</p>
+    </div>
+
+    <!-- JavaScript for Time -->
+    <script>
+        function updateClock() {
+            let now = new Date();
+            let formatted = now.getFullYear() + "-" +
+                            String(now.getMonth()+1).padStart(2,'0') + "-" +
+                            String(now.getDate()).padStart(2,'0') + " " +
+                            String(now.getHours()).padStart(2,'0') + ":" +
+                            String(now.getMinutes()).padStart(2,'0') + ":" +
+                            String(now.getSeconds()).padStart(2,'0');
+            document.getElementById("clock").textContent = formatted;
+        }
+        setInterval(updateClock, 1000);
+    </script>
+
+    <!-- JavaScript for Location -->
+    <script>
+        function fetchLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        let lat = position.coords.latitude.toFixed(4);
+                        let lon = position.coords.longitude.toFixed(4);
+                        document.getElementById("location").textContent =
+                            "Latitude: " + lat + ", Longitude: " + lon;
+                    },
+                    (error) => {
+                        document.getElementById("location").textContent = "Location access denied!";
+                    }
+                );
+            } else {
+                document.getElementById("location").textContent = "Geolocation not supported!";
+            }
+        }
+        fetchLocation();
+    </script>
+</body>
+</html>
